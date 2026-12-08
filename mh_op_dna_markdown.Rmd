@@ -97,7 +97,7 @@ This report uses the latest available SIMD data (2020v2). SIMD is separated into
 <div style="height: 30px;"></div>
 
 
-## The Tweed: Percentage of New and Return Appointments by Location, for Calendar Years 2023-2025 {.tabset .tabset-fade}
+## Percentage of New and Return Appointments by Location, for Calendar Years 2023-2025 {.tabset .tabset-fade}
 
 ### Arrived
 

@@ -86,27 +86,8 @@ check_scotland_type_chart <- check_scotland_type |>
          hovermode = "y unified")
 #########
 
+# appointments arrival type
 
-
-### new / return charts
-referral_type_count_arr <- all_appointments_raw |> 
-  bind_rows(all_appointments_raw_borders) |>
-  bind_rows(all_appointments_raw_scotland) |> 
-  clean_names() |> 
-  filter(clinic_attendance == 1) |>
-  group_by(location, referral_type) |> 
-  summarise(total_appointments = sum(total_appointments)) |>
-  ungroup() |> 
-  group_by(location) |> 
-  mutate(total = sum(total_appointments)) |> 
-  ungroup() |> 
-  mutate(referral_type_name = case_when(referral_type == 1 ~ "New Outpatient: Consultation and 
-Management",
-                                        referral_type == 2 ~ "New Outpatient: : Consultation only",
-                                        referral_type == 3 ~ "Follow-up/Return Outpatient"),
-         percentage = total_appointments / total)
-
-#v2
 referral_type_count_arr <- all_appointments_simd |> 
   clean_names() |> 
   filter(clinic_attendance == 1) |>
@@ -133,18 +114,19 @@ referral_type_count_chart_arr <- referral_type_count_arr |>
                       tickformat = ".0%"),
          yaxis = list(title = ""),
          hovermode = "y unified")
-  
 
-referral_type_count_dna <- all_appointments_raw |> 
-  bind_rows(all_appointments_raw_borders) |>
-  bind_rows(all_appointments_raw_scotland) |> 
+
+referral_type_count_dna <- all_appointments_simd |> 
   clean_names() |> 
   filter(clinic_attendance == 8) |>
   group_by(location, referral_type) |> 
   summarise(total_appointments = sum(total_appointments)) |>
+  ungroup() |> 
+  group_by(location) |> 
   mutate(total = sum(total_appointments)) |> 
   ungroup() |> 
-  mutate(referral_type_name = case_when(referral_type == 1 ~ "New Outpatient: Consultation and Management",
+  mutate(referral_type_name = case_when(referral_type == 1 ~ "New Outpatient: Consultation and 
+Management",
                                         referral_type == 2 ~ "New Outpatient: : Consultation only",
                                         referral_type == 3 ~ "Follow-up/Return Outpatient"),
          percentage = total_appointments / total)
@@ -362,7 +344,8 @@ simd_mh_spec_chart <- plot_ly(data = simd_mh_spec_data,
                       categoryorder = "array",
                       categoryarray = simd_spec_order),
          yaxis = list(title = "DNA Percentage",
-                      tickformat = ".1%" ),
+                      tickformat = ".1%",
+                    range = c(0, 0.4)),
          legend = list(
            title = list(
              text = "SIMD Quintile"
