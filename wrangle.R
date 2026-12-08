@@ -6,6 +6,16 @@ clinic_attendance_codes <- all_appointments_raw |>
   distinct(clinic_attendance)
 
 
+# create filter for specialties with over 20 appointments
+keep_specialties_list <- all_appointments_raw |> 
+  clean_names() |> 
+  filter(referral_type %in% c(1,2)) |> 
+  group_by(specialty) %>%
+  summarise(total_appointments = sum(total_appointments)) %>%
+  ungroup() |> 
+  filter(total_appointments >= 20) |>
+  pull(specialty)
+
 
 # Wrangle -----------------------------------------------------------------
 
@@ -29,36 +39,148 @@ clinic_attendance_codes <- all_appointments_raw |>
 #          hovermode = "y unified")
 
 
-# create filter for specialties with over 20 appointments
-keep_specialties_list <- all_appointments_raw |> 
-  clean_names() |> 
-  group_by(specialty) %>%
-  summarise(total_appointments = sum(total_appointments)) %>%
-  ungroup() |> 
-  filter(total_appointments >= 20) |> 
-  pull(specialty)
-
-
-## all appointments by Year and SIMD
-all_appointments_simd <- all_appointments_raw |> 
-  bind_rows(all_appointments_raw_borders) |>
-  bind_rows(all_appointments_raw_scotland) |> 
-  clean_names() |> 
-  left_join(
-    simd_lookup,
-    by = "postcode"
-  ) |> 
+all_appointments_simd_filtered <- all_appointments_simd |> 
+  filter(#referral_type %in% c(1,2),
+          !is.na(hb2019)) |> 
   left_join(specialty_lookup) |> 
   mutate(date_year = year(clinic_date)) |> 
   mutate(selections = case_when(specialty %in% select_specialties ~ "Mental Health",
                                 TRUE ~ "Other"),
          simd_quintile = factor(simd_quintile)) |> 
-  filter(specialty %in% keep_specialties_list)
+  filter(specialty %in% keep_specialties_list) |> 
+  left_join(prac_names_join, by = c("gp_practice_code" = "practice_code")) |> 
+  mutate(location = "Scotland")
+
+#### Create area dataframes and combine
+filt_prac <- all_appointments_simd_filtered |>
+  mutate(gp_practice_code == str_remove(gp_practice_code, " ")) |> 
+  filter(gp_practice_code %in% c("16211", " 16211")) |> 
+  mutate(location = "The Tweed")
+
+filt_hscp <- all_appointments_simd_filtered |>
+  mutate(gp_practice_code == str_remove(gp_practice_code, " ")) |> 
+  filter(hscp2019 == "S37000025") |> 
+  mutate(location = "Scottish Borders")
+
+all_appointments_simd <- all_appointments_simd_filtered |> 
+  bind_rows(filt_prac) |> 
+  bind_rows(filt_hscp)
+
+
+### test new / return counts - Scotland
+check_scotland_type <- all_appointments_simd_filtered |> 
+  clean_names() |> 
+  group_by(hscp2019, referral_type) |> 
+  summarise(total_appointments = sum(total_appointments)) |> 
+  ungroup()
+
+check_scotland_type_chart <- check_scotland_type |> 
+  plot_ly(x = ~total_appointments,
+          y = ~hscp2019,
+          color = ~referral_type,
+          colors = chart_cols,
+          type = 'bar') %>%
+  layout(barmode = 'stack',
+         xaxis = list(title = "Appointments"),
+         yaxis = list(title = ""),
+         hovermode = "y unified")
+#########
 
 
 
+### new / return charts
+referral_type_count_arr <- all_appointments_raw |> 
+  bind_rows(all_appointments_raw_borders) |>
+  bind_rows(all_appointments_raw_scotland) |> 
+  clean_names() |> 
+  filter(clinic_attendance == 1) |>
+  group_by(location, referral_type) |> 
+  summarise(total_appointments = sum(total_appointments)) |>
+  ungroup() |> 
+  group_by(location) |> 
+  mutate(total = sum(total_appointments)) |> 
+  ungroup() |> 
+  mutate(referral_type_name = case_when(referral_type == 1 ~ "New Outpatient: Consultation and 
+Management",
+                                        referral_type == 2 ~ "New Outpatient: : Consultation only",
+                                        referral_type == 3 ~ "Follow-up/Return Outpatient"),
+         percentage = total_appointments / total)
+
+#v2
+referral_type_count_arr <- all_appointments_simd |> 
+  clean_names() |> 
+  filter(clinic_attendance == 1) |>
+  group_by(location, referral_type) |> 
+  summarise(total_appointments = sum(total_appointments)) |>
+  ungroup() |> 
+  group_by(location) |> 
+  mutate(total = sum(total_appointments)) |> 
+  ungroup() |> 
+  mutate(referral_type_name = case_when(referral_type == 1 ~ "New Outpatient: Consultation and 
+Management",
+                                        referral_type == 2 ~ "New Outpatient: : Consultation only",
+                                        referral_type == 3 ~ "Follow-up/Return Outpatient"),
+         percentage = total_appointments / total)
+
+referral_type_count_chart_arr <- referral_type_count_arr |> 
+  plot_ly(x = ~percentage,
+          y = ~location,
+          color = ~referral_type_name,
+          colors = chart_cols,
+          type = 'bar') %>%
+  layout(barmode = 'stack',
+         xaxis = list(title = "Appointments", 
+                      tickformat = ".0%"),
+         yaxis = list(title = ""),
+         hovermode = "y unified")
+  
+
+referral_type_count_dna <- all_appointments_raw |> 
+  bind_rows(all_appointments_raw_borders) |>
+  bind_rows(all_appointments_raw_scotland) |> 
+  clean_names() |> 
+  filter(clinic_attendance == 8) |>
+  group_by(location, referral_type) |> 
+  summarise(total_appointments = sum(total_appointments)) |>
+  mutate(total = sum(total_appointments)) |> 
+  ungroup() |> 
+  mutate(referral_type_name = case_when(referral_type == 1 ~ "New Outpatient: Consultation and Management",
+                                        referral_type == 2 ~ "New Outpatient: : Consultation only",
+                                        referral_type == 3 ~ "Follow-up/Return Outpatient"),
+         percentage = total_appointments / total)
+
+referral_type_count_chart_dna <- referral_type_count_dna |> 
+  plot_ly(x = ~percentage,
+          y = ~location,
+          color = ~referral_type_name,
+          colors = chart_cols,
+          type = 'bar') %>%
+  layout(barmode = 'stack',
+         xaxis = list(title = "Appointments", 
+                      tickformat = ".0%"),
+         yaxis = list(title = ""),
+         hovermode = "y unified")
+
+###################
 
 
+## all appointments by Year and SIMD
+#all_appointments_simd <- all_appointments_raw |> 
+#  bind_rows(all_appointments_raw_borders) |>
+#  bind_rows(all_appointments_raw_scotland) |> 
+#  clean_names() |> 
+#  filter(referral_type %in% c(1,2)) |> 
+#  left_join(
+#    simd_lookup,
+#    by = "dr_postcode"
+#  ) |> 
+#  left_join(specialty_lookup) |> 
+#  mutate(date_year = year(clinic_date)) |> 
+#  mutate(selections = case_when(specialty %in% select_specialties ~ "Mental Health",
+#                                TRUE ~ "Other"),
+#         simd_quintile = factor(simd_quintile)) |> 
+#  filter(specialty %in% keep_specialties_list)
+#
 
 
 # Practice DNA Rate
@@ -73,7 +195,7 @@ all_dna_summary <- all_appointments_simd %>%
 #specialty
 #mental health group
 all_spec_simd_summary_mh <- all_appointments_simd %>%
-  filter(location == "The Tweed") |> 
+  # filter(location == "The Tweed") |> 
   filter(specialty %in% select_specialties) |> 
   mutate(specialty_description = "Mental Health (Grouped)",
          selections = "Mental Health (Grouped)") |> 
@@ -204,7 +326,8 @@ all_spec_simd_appt_pivot <- all_spec_simd_year |>
   arrange(location, specialty_description, simd_quintile) |>
   filter(!is.na(simd_quintile)) |>
   select(location, specialty_description, simd_quintile, `2023`, `2024`, `2025`) |> 
-  rename(`Specialty Description` = specialty_description,
+  rename(Location = location,
+         `Specialty Description` = specialty_description,
          `SIMD Quintile` = simd_quintile)
 
 
@@ -253,7 +376,8 @@ colnames(all_appointments_mode_raw)
 
 all_appointments_mode_atten <- all_appointments_mode_raw |> 
   clean_names() |> 
-  filter(specialty %in% keep_specialties_list) |> 
+  filter(specialty %in% keep_specialties_list) |>
+  filter(referral_type %in% c(1,2)) |> 
   left_join(specialty_lookup) |> 
   mutate(date_year = year(clinic_date)) |> 
   group_by(specialty_description, clinic_attendance, mode_of_clinical_interaction) |> 
