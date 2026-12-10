@@ -49,8 +49,10 @@ all_spec_simd_appt_pivot2 <- all_spec_simd_appt_pivot |>
 # )
 
 ```
-<div style="color: #c00000; font-size: 24px; font-weight: bold; text-align: center; margin: 20px 0;">
-MANAGEMENT INFORMATION - NOT FOR FORWARD DISTRIBUTION
+<div style="color: #c00000; font-size: 18px; font-weight: bold; text-align: center; margin: 20px 0;">
+For Management Information Only – Not for release into the public domain or for wider circulation
+
+This information has been released for management information purposes only. The data have not been adjusted to protect against potential disclosure risks and may contain information which enables (perhaps with the aid of further knowledge of the topic) an individual patient or member of staff to be identified. Please ensure circulation is restricted and that patient confidentiality is not compromised. Please contact phs.statsgov@phs.scot if you have any queries around this or if there is any breach of the terms of the restricted management information.
 </div>
 
 # The Tweed Mental Health Outpatient Appointment DNA Report
@@ -116,6 +118,16 @@ referral_type_count_chart_dna
 ```
 
 
+- Please note, this data selects for GP referrals within the referral source category of SMR00. This is not a mandatory field and can be missing values. Because of this the percentage of referrals can differ from published figures. The Scottish Borders competition of this field is higher than other Boards and has a referral rate close to the unfiltered value (32% in 2023/24). However, the Scottish percentage differs from the published figures (32% in 2023/24) suggesting it is less reliable. 
+- The Tweed has a minorly different breakdown of new and return appointments to Scottish Borders, with a higher percentage of follow-up appointments. 
+- For The Tweed, the DNA appointments show a higher percecntage of follow-up appointments than the arrived appointments.
+
+<br>
+<br>
+<br>
+<br>
+<br>
+
 ## The Tweed: New Appointments by Specialty, for Calendar Years 2023-2025 {.tabset .tabset-fade}
 
 ### Number of Appointments
@@ -140,7 +152,7 @@ all_specialties_dnaper_chart
 ```
 
 
-<div style="height: 30px;"></div>
+<div style="height: 40px;"></div>
 
 
 ## Number of New Appointments and DNA Percentage by SIMD and Year (Scotland, Scottish Borders, and The Tweed) {.tabset .tabset-fade}
