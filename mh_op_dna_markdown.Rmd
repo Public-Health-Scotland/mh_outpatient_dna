@@ -159,7 +159,6 @@ all_specialties_dnaper_chart
 
 - 
 
-<div style="height: 30px;"></div>
 
 
 ## New Appointments and DNA Percentage by SIMD and Year (Scotland, Scottish Borders, and The Tweed) {.tabset .tabset-fade}
@@ -227,7 +226,7 @@ datatable(
 ```
 
 
-<div style="height: 50px;"></div>
+
 
 
 ## DNA Percentage of New Arrived Appointments by SIMD, for Calendar Years 2023-2025 {.tabset .tabset-fade}
