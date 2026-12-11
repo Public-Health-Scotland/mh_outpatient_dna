@@ -96,10 +96,12 @@ This report uses the latest available SIMD data (2020v2). SIMD is separated into
 
 **Note**: These charts are interactive. Hover over the chart for more information, or click items in the legend to show or hide categories. Double-click a legend item to focus on that category alone. Use the chart toolbar to zoom or reset the view.
 
-<div style="height: 30px;"></div>
 
+```{r include=FALSE}
+x <- 1
+```
 
-## The Tweed: Percentage of New and Return Appointments by Location, for Calendar Years 2023-2025 {.tabset .tabset-fade}
+## Fig. `r x`: The Tweed, Percentage of New and Return Appointments by Location, for Calendar Years 2023-2025 {.tabset .tabset-fade}
 
 ### Arrived
 
@@ -117,6 +119,7 @@ referral_type_count_chart_dna
 
 ```
 
+##
 
 - Please note, this data selects for GP referrals within the referral source category of SMR00. This is not a mandatory field and can be missing values. Because of this the percentage of referrals can differ from published figures. The Scottish Borders competition of this field is higher than other Boards and has a referral rate close to the unfiltered value (32% in 2023/24). However, the Scottish percentage differs from the published figures (32% in 2023/24) suggesting it is less reliable. 
 
@@ -128,11 +131,15 @@ referral_type_count_chart_dna
 <br>
 <br>
 <br>
-<br
+<br>
 <br>
 
 
-## New Appointments by Specialty, for Calendar Years 2023-2025 {.tabset .tabset-fade}
+```{r include=FALSE}
+x <- x + 1
+```
+
+## Fig. `r x`: New Appointments by Specialty, for Calendar Years 2023-2025 {.tabset .tabset-fade}
 
 ### Number of Appointments
 ```{r, echo=FALSE, fig.height=8}
@@ -160,8 +167,11 @@ all_specialties_dnaper_chart
 - 
 
 
+```{r include=FALSE}
+x <- x + 1
+```
 
-## New Appointments and DNA Percentage by SIMD and Year (Scotland, Scottish Borders, and The Tweed) {.tabset .tabset-fade}
+## Fig. `r x`: New Appointments and DNA Percentage by SIMD and Year (Scotland, Scottish Borders, and The Tweed) {.tabset .tabset-fade}
 
 ### Percentage of DNAs
 
@@ -228,16 +238,22 @@ datatable(
 
 
 
+```{r include=FALSE}
+x <- x + 1
+```
 
-## DNA Percentage of New Arrived Appointments by SIMD, for Calendar Years 2023-2025 {.tabset .tabset-fade}
+## Fig. `r x`: DNA Percentage of New Arrived Appointments by SIMD, for Calendar Years 2023-2025 {.tabset .tabset-fade}
 
 ```{r echo = FALSE}
 simd_mh_spec_chart
 ```
 
 
+```{r include=FALSE}
+x <- x + 1
+```
 
-## The Tweed: Percentage of New Arrived Appointments by Specialty and Mode of Contact, January 2023 to December 2025 [Inclusive] {.tabset .tabset-fade}
+## Fig. `r x`: The Tweed, Percentage of New Arrived Appointments by Specialty and Mode of Contact, January 2023 to December 2025 [Inclusive] {.tabset .tabset-fade}
 
 ```{r, echo=FALSE}
 
