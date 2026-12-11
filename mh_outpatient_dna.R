@@ -41,19 +41,19 @@ chart_cols <- c(
 )
 
 select_specialties <- c(
-          'G1',
-          'G1A',
-          'G2',
-          'G21',
-          'G22',
-          'G3',
-          'G4',
-          'G5',
-          'G6',
-          'G61',
-          'G62',
-          'G63'
-        )
+  'G1',
+  'G1A',
+  'G2',
+  'G21',
+  'G22',
+  'G3',
+  'G4',
+  'G5',
+  'G6',
+  'G61',
+  'G62',
+  'G63'
+)
 
 # Functions ---------------------------------------------------------------
 
@@ -150,7 +150,7 @@ smr00_test <- dbGetQuery(
     AND GP_PRACTICE_CODE IN (' 16211', '16211') 
     AND ROWNUM <= 500
   "
-)
+  )
 )
 
 
@@ -270,18 +270,18 @@ smr00_test <- dbGetQuery(
 
 # Referral Source, 1 = GP
 # Specialities:
-    # "G1",   # General Psychiatry
-    # "G1A",  # Community Psychiatry
-    # "G2",   # Child & Adolescent Psychiatry
-    # "G21",  # Child Psychiatry
-    # "G22",  # Adolescent Psychiatry
-    # "G3",   # Forensic Psychiatry
-    # "G4",   # Psychiatry of Old Age
-    # "G5",   # Learning Disability
-    # "G6",   # Psychotherapy
-    # "G61",  # Behavioural Psychotherapy
-    # "G62",  # Child & Adolescent Psychotherapy
-    # "G63"   # Adult Psychotherapy
+# "G1",   # General Psychiatry
+# "G1A",  # Community Psychiatry
+# "G2",   # Child & Adolescent Psychiatry
+# "G21",  # Child Psychiatry
+# "G22",  # Adolescent Psychiatry
+# "G3",   # Forensic Psychiatry
+# "G4",   # Psychiatry of Old Age
+# "G5",   # Learning Disability
+# "G6",   # Psychotherapy
+# "G61",  # Behavioural Psychotherapy
+# "G62",  # Child & Adolescent Psychotherapy
+# "G63"   # Adult Psychotherapy
 
 
 
@@ -336,7 +336,7 @@ all_appointments_raw <- dbGetQuery(
     GROUP BY CLINIC_DATE, DR_POSTCODE, SPECIALTY, CLINIC_ATTENDANCE, REFERRAL_TYPE, GP_PRACTICE_CODE
     ORDER BY SPECIALTY
   "
-)
+  )
 )
 
 pcfile <- readr::read_rds("/conf/linkage/output/lookups/Unicode/Geography/Scottish Postcode Directory/Scottish_Postcode_Directory_2025_2.rds") %>%
@@ -379,7 +379,7 @@ all_appointments_mode_raw <- dbGetQuery(
     GROUP BY CLINIC_DATE, POSTCODE, SPECIALTY, CLINIC_ATTENDANCE, MODE_OF_CLINICAL_INTERACTION, REFERRAL_TYPE
     ORDER BY SPECIALTY
   "
-)
+  )
 )
 
 
