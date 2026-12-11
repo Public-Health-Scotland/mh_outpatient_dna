@@ -15,13 +15,13 @@ body {
   counter-reset: h2counter;
 }
 
-h2 {
-  counter-increment: h2counter;
-}
+<!-- h2 { -->
+<!--   counter-increment: h2counter; -->
+<!-- } -->
 
-h2::before {
-  content: counter(h2counter) ". ";
-}
+<!-- h2::before { -->
+<!--   content: counter(h2counter) ". "; -->
+<!-- } -->
 </style>
 
 ```{r include=FALSE}
@@ -96,6 +96,12 @@ This report uses the latest available SIMD data (2020v2). SIMD is separated into
 
 **Note**: These charts are interactive. Hover over the chart for more information, or click items in the legend to show or hide categories. Double-click a legend item to focus on that category alone. Use the chart toolbar to zoom or reset the view.
 
+##
+
+<br>
+<br>
+<br>
+
 
 ```{r include=FALSE}
 x <- 1
@@ -130,9 +136,6 @@ referral_type_count_chart_dna
  
 <br>
 <br>
-<br>
-<br>
-<br>
 
 
 ```{r include=FALSE}
@@ -148,6 +151,14 @@ all_specialties_chart
 
 ```
 
+### Number of Arrived
+```{r, echo=FALSE, fig.height=8}
+
+all_specialties_arr_chart
+
+```
+
+
 ### Number of DNAs
 ```{r, echo=FALSE, fig.height=8}
 
@@ -162,9 +173,17 @@ all_specialties_dnaper_chart
 
 ```
 
+##
+
+- Specialties within the Mental Health group have the first and second most number of appoitments for total, arrived, and DNA appointments. General Psychiatry has the highest number of appointments of all appointment types and the highest DNA percentage. 
+
 - When grouped, Mental Health specialties have a higher percentage of DNAs than all other specialties. 
 
-- 
+- Psychiatry of Old Age has the lowest percentage of DNAs of the Mental Health group specialties. 
+ 
+<br>
+<br>
+<br>
 
 
 ```{r include=FALSE}
@@ -236,6 +255,11 @@ datatable(
 ```
 
 
+##
+ 
+<br>
+<br>
+<br>
 
 
 ```{r include=FALSE}
@@ -248,6 +272,17 @@ x <- x + 1
 simd_mh_spec_chart
 ```
 
+##
+
+- In the Tweed, the number of appointments for SIMD 1 are low. Due to this the DNA percentage can be greatly affected by a small number of DNAs and is therefore less reliable than other SIMD categories.  
+
+- Across all locations the DNA percentage is higher in the Mental Health (grouped) category than the All Specialties category. 
+
+- The Tweed shows less of a correlation between DNA percentage and SIMD. However, similar to the issue with SIMD 1, this may be due to the practice having a smaller number of appointments. 
+
+<br>
+<br>
+<br>
 
 ```{r include=FALSE}
 x <- x + 1
@@ -261,3 +296,14 @@ spec_mode_of_contact
 
 ```
 
+##
+
+- For all specialties the majority of new arrived appointments were carried out face-to-face. 
+
+- Two specialties hosted over a quarter of new arrived appointments via telephone (Oral Surgery and Gastroenterology). Three specialties hosted new arrived appointments via telephone for ~10% of appointments (Respiratory Medicine, General Psychiatry, Neurosurgery). 
+
+- Trauma and Orthopaedic Surgery had the highest percentage of new arrived appointments hosted via Videolink (10%).
+
+<br>
+<br>
+<br>
