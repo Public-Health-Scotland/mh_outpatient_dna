@@ -384,6 +384,42 @@ all_appointments_mode_raw <- dbGetQuery(
 
 
 
+# all appointments - no GP filter - test -----------------------------------------
+
+
+# all_appointments_raw_no_filter <- dbGetQuery(
+#   channel,
+#   statement = glue("
+#     SELECT 
+#       SPECIALTY,
+#       COUNT(*) AS TOTAL_APPOINTMENTS,
+#       CLINIC_DATE,
+#       DR_POSTCODE,
+#       CLINIC_ATTENDANCE,
+#       REFERRAL_TYPE,
+#       GP_PRACTICE_CODE
+#     FROM ANALYSIS.SMR00_PI
+#     WHERE CLINIC_DATE >= TO_DATE('{start_date}', 'YYYY-MM-DD')
+#       AND CLINIC_DATE <  TO_DATE('{end_date}', 'YYYY-MM-DD')
+#     GROUP BY CLINIC_DATE, DR_POSTCODE, SPECIALTY, CLINIC_ATTENDANCE, REFERRAL_TYPE, GP_PRACTICE_CODE
+#     ORDER BY SPECIALTY
+#   "
+#   )
+# )
+# 
+# all_appointments_simd_no_filter <- all_appointments_raw_no_filter |> 
+#   clean_names() |> 
+#   left_join(
+#     simd_lookup,
+#     by = "dr_postcode"
+#   ) |> 
+#   left_join(pcfile, by=c("dr_postcode"="pc7")) 
+
+
+
+
+
+
 #Source wrangling code
 source("wrangle.R")
 
