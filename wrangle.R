@@ -9,7 +9,11 @@ clinic_attendance_codes <- all_appointments_raw |>
 # create filter for specialties with over 20 appointments
 keep_specialties_list <- all_appointments_raw |> 
   clean_names() |> 
-  filter(referral_type %in% c(1,2)) |> 
+  left_join(prac_names_join, by = c("gp_practice_code" = "practice_code")) |> 
+  mutate(gp_practice_code == str_remove(gp_practice_code, " ")) |> 
+  filter(gp_practice_code %in% c("16211", " 16211")) |> 
+  clean_names() |> 
+  filter(referral_type %in% c(1,2)) |>
   group_by(specialty) %>%
   summarise(total_appointments = sum(total_appointments)) %>%
   ungroup() |> 
@@ -41,7 +45,7 @@ keep_specialties_list <- all_appointments_raw |>
 
 all_appointments_simd_filtered <- all_appointments_simd |> 
   filter(#referral_type %in% c(1,2),
-          !is.na(hb2019)) |> 
+    !is.na(hb2019)) |> 
   left_join(specialty_lookup) |> 
   mutate(date_year = year(clinic_date)) |> 
   mutate(selections = case_when(specialty %in% select_specialties ~ "Mental Health",
@@ -183,6 +187,7 @@ all_spec_simd_summary_mh <- all_appointments_simd %>%
          selections = "Mental Health (Grouped)") |> 
   group_by(location, specialty_description, selections) %>%
   summarise(total_appointments = sum(total_appointments),
+            arrived_count = sum(clinic_attendance == 1, na.rm = TRUE),
             dna_count = sum(clinic_attendance == 8, na.rm = TRUE),
             .groups = "drop") %>%
   mutate(dna_percent_chart = dna_count / total_appointments,
@@ -195,6 +200,7 @@ all_spec_simd_summary_all <- all_appointments_simd %>%
          selections = "All Specialties") |> 
   group_by(location, specialty_description, selections) %>%
   summarise(total_appointments = sum(total_appointments),
+            arrived_count = sum(clinic_attendance == 1, na.rm = TRUE),
             dna_count = sum(clinic_attendance == 8, na.rm = TRUE),
             .groups = "drop") %>%
   mutate(dna_percent_chart = dna_count / total_appointments,
@@ -205,6 +211,7 @@ all_spec_simd_summary_all <- all_appointments_simd %>%
 all_spec_simd_summary <- all_appointments_simd %>%
   group_by(location, specialty_description, selections) %>%
   summarise(total_appointments = sum(total_appointments),
+            arrived_count = sum(clinic_attendance == 1, na.rm = TRUE),
             dna_count = sum(clinic_attendance == 8, na.rm = TRUE),
             .groups = "drop") %>%
   mutate(dna_percent_chart = dna_count / total_appointments,
@@ -224,6 +231,19 @@ all_specialties_chart <- all_spec_simd_summary |>
          yaxis = list(title = "Specialty", 
                       categoryorder = "total ascending"),
          hovermode = "y unified")
+
+all_specialties_arr_chart <- all_spec_simd_summary |> 
+  filter(!specialty_description %in% c("All Specialties", "Mental Health (Grouped)")) |> 
+  plot_ly(x = ~arrived_count,
+          y = ~specialty_description,
+          color = ~selections,
+          colors = chart_cols,
+          type = 'bar') %>%
+  layout(xaxis = list(title = "Appointments"),
+         yaxis = list(title = "Specialty", 
+                      categoryorder = "total ascending"),
+         hovermode = "y unified")
+
 
 # all spec - DNAs
 all_specialties_dna_chart <- all_spec_simd_summary |> 
@@ -246,7 +266,7 @@ all_specialties_dnaper_chart <- plot_ly(data = all_spec_simd_summary,
                                         color = ~selections,
                                         colors = chart_cols,
                                         type = 'bar') %>%
-  layout(xaxis = list(title = "Appointments",
+  layout(xaxis = list(title = "Percentage",
                       tickformat = ".0%" ),
          yaxis = list(title = "Specialty", 
                       categoryorder = "total ascending"),
@@ -335,17 +355,17 @@ simd_spec_order <- simd_mh_spec_data |>
   pull(location)
 
 simd_mh_spec_chart <- plot_ly(data = simd_mh_spec_data,
-                                        x = ~loc_spec,
-                                        y = ~dna_percent_chart ,
-                                        color = ~simd_quintile,
-                                        colors = chart_cols,
-                                        type = 'bar') %>%
+                              x = ~loc_spec,
+                              y = ~dna_percent_chart ,
+                              color = ~simd_quintile,
+                              colors = chart_cols,
+                              type = 'bar') %>%
   layout(xaxis = list(title = "",
                       categoryorder = "array",
                       categoryarray = simd_spec_order),
          yaxis = list(title = "DNA Percentage",
                       tickformat = ".1%",
-                    range = c(0, 0.4)),
+                      range = c(0, 0.4)),
          legend = list(
            title = list(
              text = "SIMD Quintile"
@@ -382,11 +402,11 @@ specialty_order <- all_appointments_mode_atten %>%
   pull(specialty_description)
 
 spec_mode_of_contact <- plot_ly(data = all_appointments_mode_atten,
-                                        x = ~perc,
-                                        y = ~specialty_description,
-                                        color = ~mode_of_clin,
-                                        colors = chart_cols,
-                                        type = 'bar') %>%
+                                x = ~perc,
+                                y = ~specialty_description,
+                                color = ~mode_of_clin,
+                                colors = chart_cols,
+                                type = 'bar') %>%
   layout(xaxis = list(title = "Percentage",
                       tickformat = ".0%"),
          yaxis = list(title = "", 
@@ -395,10 +415,3 @@ spec_mode_of_contact <- plot_ly(data = all_appointments_mode_atten,
          barmode = 'stack',
          hovermode = "y unified")
 
-
-
-  
-  
-  
-  
-  
