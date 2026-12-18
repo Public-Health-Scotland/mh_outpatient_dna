@@ -83,57 +83,97 @@ cat("\n\n", paste0("- ", select_specialties_names, collapse = "\n"), "\n\n")
 ```
 
 
-Not all the specialties included in the Mental Health grouping appear in this analysis. In the extract used for this analysis the following specialties appeared in the Mental Health group: 
-```{r, echo=FALSE, fig.height=8, results='asis'}
+<!-- Not all the specialties included in the Mental Health grouping appear in this analysis. In the extract used for this analysis the following specialties appeared in the Mental Health group:  -->
+<!-- ```{r, echo=FALSE, fig.height=8, results='asis'} -->
 
-cat("\n\n", paste0("- ", mh_group_selection, collapse = "\n"), "\n\n")
+<!-- cat("\n\n", paste0("- ", mh_group_selection, collapse = "\n"), "\n\n") -->
 
-```
+<!-- ``` -->
 
-The data has been filtered to include specialties which have equal or over 20 appointments within the 3 year period of interest (2023 to 2025 [inclusive]). This is also the case for the "All Specialties" group. 
+The data has been filtered to include specialties which have equal or over 20 appointments from The Tweed within the 3 year period of interest (2023 to 2025 [inclusive]). This is also the case for the "All Specialties" group. 
 
-This report uses the latest available SIMD data (2020v2). SIMD is separated into groups (usually quintiles), from most deprived (SIMD 1) to least deprived (SIMD 5). For further information please see the [Scottish Index of Multiple Deprivation: data and resources](https://www.gov.scot/collections/scottish-index-of-multiple-deprivation-2020/) section on the Scottish Government website.
+**SIMD**: This report uses the latest available SIMD data (2020v2). SIMD is separated into groups (usually quintiles), from most deprived (SIMD 1) to least deprived (SIMD 5). For further information please see the [Scottish Index of Multiple Deprivation: data and resources](https://www.gov.scot/collections/scottish-index-of-multiple-deprivation-2020/) section on the Scottish Government website.
 
-**Note**: These charts are interactive. Hover over the chart for more information, or click items in the legend to show or hide categories. Double-click a legend item to focus on that category alone. Use the chart toolbar to zoom or reset the view.
+**Completeness**: The data is filtered for GP referrals within the referral source category of SMR00 (Outpatients). This field has a priority of "conditional", meaning it is not a mandatory field. Due to this, this field is incomplete and will be missing values. Therefore, this report does not represent all GP referrals from The Tweed. You can find more information on the referral source field and the validation of SMR00 via the [PHS website](https://publichealthscotland.scot/resources-and-tools/health-intelligence-and-data-management/national-data-catalogue/data-dictionary/search-the-data-dictionary/referral-source/) 
+
+These charts are interactive. Hover over the chart for more information, or click items in the legend to show or hide categories. Double-click a legend item to focus on that category alone. Use the chart toolbar to zoom or reset the view.
 
 ##
 
 <br>
 <br>
 <br>
+
+
 
 
 ```{r include=FALSE}
 x <- 1
 ```
 
-## Fig. `r x`: Percentage of New and Return Appointments by Location, for Calendar Years 2023-2025 {.tabset .tabset-fade}
+## Fig. `r x`: DNA Percentage of New Appointments by SIMD, Calendar Years 2023-2025 {.tabset .tabset-fade}
 
-### Arrived
-
-```{r, echo=FALSE, fig.height=8}
-
-referral_type_count_chart_arr
-
-```
-
-### DNA
-
-```{r, echo=FALSE, fig.height=8}
-
-referral_type_count_chart_dna
-
+```{r echo = FALSE}
+simd_mh_spec_chart
 ```
 
 ##
 
-- Please note, this data selects for GP referrals within the referral source category of SMR00. This is not a mandatory field and can be missing values. Because of this the percentage of referrals can differ from published figures. The Scottish Borders completion of this field is higher than other NHS Boards but still differs greatly from the unfiltered published figures. For example, in 2023/24 32% of Scottish Borders appointments were new, whereas, when selecting for GP appointments, it is 66%. This is more pronounced in the Scotland figures due to lower completion in other NHS Boards. You can find the published figures [here](https://publichealthscotland.scot/publications/acute-hospital-activity-and-nhs-beds-information-annual/acute-hospital-activity-and-nhs-beds-information-annual-year-ending-31-march-2025).
+- In The Tweed, the number of appointments for SIMD 1 are low, resulting in an unreliable DNA percentage. For this reason we have removed this category (The Tweed - SIMD 1) for Mental Health (grouped) and All Specialties from the chart. Please see table 1 for these results from this category. 
 
-- For arrived appointments, The Tweed has a similar percentage split of new and return appointments to Scottish Borders, showing a slightly higher percentage of follow-up appointments. 
+- Across the majority of locations (Scotland, Scottish Borders, and The Tweed) and SIMD categories the DNA percentage is higher for Mental Health (grouped) than the All Specialties group. The only grouping in which this does not occur is The Tweed SIMD 4.
 
-- For DNA appointments, The Tweed and Scottish Borders have the same percentage split of new and follow-up appointments.
+<!-- - The Tweed shows less of a correlation between DNA percentage and SIMD than Scotland and Scottish Borders. However, similar to the issue with SIMD 1, this may be due to the practice having a smaller number of appointments.  -->
 
-- For The Tweed, the DNA appointments show a higher percentage of follow-up appointments than the arrived appointments.
+<br>
+<br>
+<br>
+
+<!-- ## Fig. `r x`: Number and Percentage of New and Return Appointments by Location, for Calendar Years 2023-2025 (The Tweed) {.tabset .tabset-fade} -->
+
+
+<!-- ### The Tweed: Number of Appointments by Status -->
+
+<!-- ```{r, echo=FALSE, fig.height=8} -->
+
+<!-- referral_type_count_chart_number -->
+<!-- ``` -->
+
+<!-- ### Total Appointments (%) -->
+
+<!-- ```{r, echo=FALSE, fig.height=8} -->
+
+<!-- referral_type_count_chart_total -->
+
+<!-- ``` -->
+
+<!-- ### Arrived (%) -->
+
+<!-- ```{r, echo=FALSE, fig.height=8} -->
+
+<!-- referral_type_count_chart_arr -->
+
+<!-- ``` -->
+
+<!-- ### DNA (%) -->
+
+<!-- ```{r, echo=FALSE, fig.height=8} -->
+
+<!-- referral_type_count_chart_dna -->
+
+<!-- ``` -->
+
+<!-- ## -->
+
+<!-- - For The Tweed, the majority of the total (arrived and DNA) and arrived appointments are new. The majority of DNA appointments are return. For context please see the completeness note in the Methodology section.   -->
+
+<!-- - For total (arrived and DNA) and arrived appointments, The Tweed had a higher percentage of follow-up appointments than Scotland and Scottish Borders.  -->
+
+<!-- - For arrived appointments, The Tweed has a similar percentage split of new and return appointments to Scottish Borders, showing a slightly higher percentage of follow-up appointments.  -->
+
+<!-- - For DNA appointments, The Tweed and Scottish Borders have the same percentage split of new and follow-up appointments. -->
+
+<!-- - For The Tweed, the DNA appointments show a higher percentage of follow-up appointments than the arrived appointments. -->
 
  
 <br>
@@ -144,7 +184,7 @@ referral_type_count_chart_dna
 x <- x + 1
 ```
 
-## Fig. `r x`: New Appointments by Specialty, for Calendar Years 2023-2025, The Tweed {.tabset .tabset-fade}
+## Fig. `r x`: New Appointments by Specialty, for Calendar Years 2023-2025 (The Tweed) {.tabset .tabset-fade}
 
 ### Number of Appointments
 ```{r, echo=FALSE, fig.height=8}
@@ -177,11 +217,13 @@ all_specialties_dnaper_chart
 
 ##
 
-- Specialties within the Mental Health group have the first and second most number of appointments for total, arrived, and DNA appointments. General Psychiatry has the highest number of appointments of all appointment types and the highest DNA percentage. 
 
-- When grouped, Mental Health specialties have a higher percentage of DNAs than All Specialties (grouped). Geriatric medicine is the only non-Mental Health specialty with a higher percentage of DNAs than the Mental Health (grouped) specialty.
+- For The Tweed, Mental Health (grouped) has a higher percentage of DNAs than the All Specialties group. A specialty within Mental Health (grouped) - General Psychiatry - has the highest percentage of DNAs of all specialties included. The other specialties within the Mental Health (grouped) - Child Psychiatry and Psychiatry of Old Age - specialty have a lower DNA percentage than the All Specialties group. 
 
-- Psychiatry of Old Age has the lowest percentage of DNAs of the Mental Health group specialties. 
+- For The Tweed, General Psychiatry has the 4th highest number of arrived appointments but the highest number and percentage of DNAs of specialties included. 
+<!-- - Specialties within the Mental Health group have the first and second most number of appointments for total, arrived, and DNA appointments. General Psychiatry has the highest number of appointments of all appointment types and the highest DNA percentage.  -->
+
+<!-- - Psychiatry of Old Age has the lowest percentage of DNAs of the Mental Health group specialties.  -->
  
 <br>
 <br>
@@ -194,29 +236,7 @@ all_specialties_dnaper_chart
 x <- x + 1
 ```
 
-## Fig. `r x`: DNA Percentage of New Arrived Appointments by SIMD, for Calendar Years 2023-2025 {.tabset .tabset-fade}
-
-```{r echo = FALSE}
-simd_mh_spec_chart
-```
-
-##
-
-- In The Tweed, the number of appointments for SIMD 1 are low. Due to this the DNA percentage can be greatly affected by a small number of DNAs and is therefore less reliable than the other SIMD categories.  
-
-- Across all locations and SIMD categories the DNA percentage is higher in Mental Health (grouped) than the All Specialties group. 
-
-- The Tweed shows less of a correlation between DNA percentage and SIMD than Scotland and Scottish Borders. However, similar to the issue with SIMD 1, this may be due to the practice having a smaller number of appointments. 
-
-<br>
-<br>
-<br>
-
-```{r include=FALSE}
-x <- x + 1
-```
-
-## Fig. `r x`: The Tweed, Percentage of New Arrived Appointments by Specialty and Mode of Contact, January 2023 to December 2025 [Inclusive] {.tabset .tabset-fade}
+## Fig. `r x`: Percentage of New Arrived Appointments by Specialty and Mode of Contact, Calendar Years 2023-2025 (The Tweed) {.tabset .tabset-fade}
 
 ```{r, echo=FALSE}
 
@@ -244,7 +264,7 @@ y <- 1
 
 ## Table `r y`: New Appointments and DNA Percentage by SIMD and Year (Scotland, Scottish Borders, and The Tweed) {.tabset .tabset-fade}
 
-### Percentage of DNAs
+### 1a: Percentage of DNAs
 
 ```{r, echo=FALSE}
 
@@ -288,7 +308,7 @@ datatable(
 ```
 
 
-### Number of Appointments
+### 1b: Number of Appointments
 
 ```{r, echo=FALSE}
 
@@ -306,6 +326,9 @@ datatable(
 
 ```
 
+##
+
+The tables under the Table 1 heading provide a more detailed view of the data which is used to create Figure 1 and Figure 2. The tables can be sorted by selecting the name of the column and filtered by using the box under the column name. If you would like to download the data please use the buttons below the table.  
 
 ##
  
