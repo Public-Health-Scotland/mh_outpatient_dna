@@ -339,6 +339,40 @@ all_appointments_raw <- dbGetQuery(
   )
 )
 
+
+
+
+# referral_source_completeness <- dbGetQuery(
+#   channel,
+#   statement = glue("
+#     SELECT
+#       GP_PRACTICE_CODE,
+#       CASE
+#         WHEN REFERRAL_SOURCE IS NULL
+#           OR TRIM(REFERRAL_SOURCE) IS NULL
+#         THEN 'Incomplete'
+#         ELSE 'Complete'
+#       END AS COMPLETENESS,
+#       COUNT(*) AS TOTAL_APPOINTMENTS
+#     FROM ANALYSIS.SMR00_PI
+#     WHERE CLINIC_DATE >= TO_DATE('{start_date}', 'YYYY-MM-DD')
+#       AND CLINIC_DATE < TO_DATE('{end_date}', 'YYYY-MM-DD')
+#       AND GP_PRACTICE_CODE IN (' 16211', '16211') 
+#     GROUP BY
+#       GP_PRACTICE_CODE,
+#       CASE
+#         WHEN REFERRAL_SOURCE IS NULL
+#           OR TRIM(REFERRAL_SOURCE) IS NULL
+#         THEN 'Incomplete'
+#         ELSE 'Complete'
+#       END
+#     ORDER BY COMPLETENESS
+#   ")
+# )
+# 
+# prac_comp <- referral_source_completeness |> filter(COMPLETENESS == "Complete") |> pull(TOTAL_APPOINTMENTS)
+# prac_incomp <- referral_source_completeness |> filter(COMPLETENESS == "Incomplete") |> pull(TOTAL_APPOINTMENTS)
+
 pcfile <- readr::read_rds("/conf/linkage/output/lookups/Unicode/Geography/Scottish Postcode Directory/Scottish_Postcode_Directory_2025_2.rds") %>%
   dplyr::select(pc7, hb2019, ca2019, hscp2019)
 
@@ -396,6 +430,6 @@ source("wrangle.R")
 rmarkdown::render(
   input = "mh_op_dna_markdown.Rmd",
   output_format = "html_document",
-  output_file = "The Tweed Mental Health Outpatient Report v3.html",
+  output_file = "The Tweed Mental Health Outpatient Report.html",
   output_dir = data_folder
 )
